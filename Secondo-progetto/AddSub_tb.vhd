@@ -22,7 +22,7 @@ architecture Behavioral of AddSub_tb  is
     end component;
 
     signal clk    : STD_LOGIC := '0';
-    signal C0, C1 : STD_LOGIC := '0';
+    signal C0, C1 : STD_LOGIC;
     signal A      : STD_LOGIC_VECTOR(n-1 downto 0);
     signal B      : STD_LOGIC_VECTOR(n-1 downto 0);
     signal Ris    : STD_LOGIC_VECTOR(n downto 0);
