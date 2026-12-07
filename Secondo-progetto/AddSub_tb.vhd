@@ -9,11 +9,9 @@ end AddSub_tb;
 
 
 architecture Behavioral of AddSub_tb  is
-    -- constant n : integer := 8; -- per non mettere il generic nella entity che a quanto pare non si fa
-    constant T : time    := 10 ns; -- Dopo aver settato il constraint a 5ns e aver verificato che viene rispettato, si puo anche mettere a 5ns (ok bro non so che vuol dire)
+    constant T : time    := 10 ns;
 
     component AddSub2
-        -- generic (n: integer:=0); -- per non mettere il generic nella entity che a quanto pare non si fa
             Port (
                 clk    : in STD_LOGIC;
                 C0, C1 : in STD_LOGIC;
@@ -25,14 +23,13 @@ architecture Behavioral of AddSub_tb  is
 
     signal clk    : STD_LOGIC := '0';
     signal C0, C1 : STD_LOGIC := '0';
-    signal A      : STD_LOGIC_VECTOR(n-1 downto 0) := (others => '0'); -- capire perché others
-    signal B      : STD_LOGIC_VECTOR(n-1 downto 0) := (others => '0'); -- capire perché others
+    signal A      : STD_LOGIC_VECTOR(n-1 downto 0);
+    signal B      : STD_LOGIC_VECTOR(n-1 downto 0);
     signal Ris    : STD_LOGIC_VECTOR(n downto 0);
 
 
 begin
     myCirc : AddSub2
-        -- generic map (n); -- per non mettere il generic nella entity che a quanto pare non si fa
         port map (clk, C0, C1, A, B, Ris);
 
     process
@@ -40,13 +37,6 @@ begin
         wait for T/2;
         clk <= not clk;
     end process;
-
--- Global reset (GSR sotto glbl): quando il circuito viene realizzato fisicamente, e viene attivato, bisogna portare ad '1' il GRes per un tempo fissato di 100ns: tutti i registri vengono azzerati. /(°o°)\
--- con il nostro tempo di clock accade che il Gres finisce durante un fronte di discesa del clock, quindi ci va bene. ma non sempre succede cosi, dobbiamo renderlo deterministico.
-
--- wait for 100ns;
--- wait until falling_edge(clk);
--- wait for T/2 - 2ns;
 
     process
     begin
