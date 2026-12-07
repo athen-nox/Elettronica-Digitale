@@ -15,7 +15,7 @@ entity AddSub2 is
 end AddSub2;
 
 architecture Behavioral of AddSub2 is
-    signal RA, RB  : STD_LOGIC_VECTOR(n-1 downto 0) := (others => '0'); -- capire perché others
+    signal RA, RB  : STD_LOGIC_VECTOR(n-1 downto 0);
     signal RC0, RC1: STD_LOGIC;
     signal MXB, LSO: STD_LOGIC_VECTOR(n downto 0);
     signal S, p, g : STD_LOGIC_VECTOR(n downto 0);
